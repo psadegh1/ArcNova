@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Insta AI Video Maker</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Insta AI Video Maker</h1>
+      <p>Create AI-generated videos for Instagram Reels and feed posts.</p>
+
+      <form method="post" action="/generate" class="card">
+        <label>Topic <input type="text" name="topic" placeholder="e.g. 5 healthy breakfast ideas" required /></label>
+        <label>Audience <input type="text" name="audience" value="Busy professionals" /></label>
+        <label>Tone <input type="text" name="tone" value="Energetic" /></label>
+        <label>Duration in seconds <input type="number" name="duration_seconds" value="20" min="6" max="90" /></label>
+        <label>Format
+          <select name="format">
+            <option value="reel">Reel (1080x1920)</option>
+            <option value="post">Post (1080x1350)</option>
+          </select>
+        </label>
+        <button type="submit">Generate Video</button>
+      </form>
+
+      {% if plan %}
+      <section class="card">
+        <h2>Generated Plan</h2>
+        <p><strong>Hook:</strong> {{ plan.hook }}</p>
+        <p><strong>Caption:</strong> {{ plan.caption }}</p>
+        <p><strong>Voiceover:</strong> {{ plan.voiceover }}</p>
+        <h3>Scenes</h3>
+        <ol>
+          {% for scene in plan.scenes %}
+          <li>{{ scene }}</li>
+          {% endfor %}
+        </ol>
+        <p><strong>Saved video:</strong> generated/{{ video_file }}</p>
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
