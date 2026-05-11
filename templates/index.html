@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ArcNova Video Generator</title>
+  </head>
+  <body>
+    <main>
+      <h1>ArcNova Video Generator</h1>
+      <form method="post">
+        <label for="video_file">Generated video filename</label>
+        <input id="video_file" name="video_file" type="text" placeholder="example.mp4" required>
+        <button type="submit">Show video</button>
+      </form>
+
+      {% if video_file %}
+        <section aria-label="Generated video">
+          <h2>Generated video</h2>
+          <video controls width="640">
+            <source src="/generated/{{ video_file }}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p>
+            <a href="/generated/{{ video_file }}" download>Download generated video</a>
+          </p>
+        </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
